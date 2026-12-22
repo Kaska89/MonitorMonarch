@@ -4,3 +4,5 @@
 *.png binary
 linux/monitor-monarch text eol=lf
 *.py text eol=lf
+*.zip binary
+*.gz binary

@@ -3,7 +3,17 @@
 A small, portable multi-monitor tool for Windows 10 and above: a copy of your taskbar on every screen, flexible wallpapers and window hotkeys.
 One small exe, no installer, no background service, no network access. There is also a [Linux version](#linux).
 
-## Use
+## Download
+
+| | Download | Needs |
+|---|---|---|
+| **Windows** | [MonitorMonarch-Windows.zip](https://github.com/Kaska89/MonitorMonarch/raw/main/downloads/MonitorMonarch-Windows.zip) | Windows 10 or newer, 64-bit |
+| **Linux** | [MonitorMonarch-Linux.tar.gz](https://github.com/Kaska89/MonitorMonarch/raw/main/downloads/MonitorMonarch-Linux.tar.gz) | An X11 desktop, Python 3.8+, GTK 3 ([details](#linux)) |
+
+Unpack it anywhere you can write to and run it. There is nothing to install.
+The Windows exe is not code-signed, so Windows may show a SmartScreen warning the first time. You can also [build it yourself](#build).
+
+## Windows
 
 Run `MonitorMonarch.exe`. It adds a tray icon; click it for settings. Right-click it to exit, and the extra taskbars go with it.
 Windows already includes everything it needs (.NET Framework 4.8 or newer).
@@ -71,11 +81,16 @@ Run `build.cmd`. It uses the C# compiler included with Windows. No SDK or packag
 
 ## Linux
 
-The `linux` folder is a separate version for X11 desktops, written in Python and GTK 3. Nothing to compile: copy the folder anywhere and run
+The `linux` folder is a separate version for X11 desktops, written in Python and GTK 3. Nothing to compile:
+[download it](https://github.com/Kaska89/MonitorMonarch/raw/main/downloads/MonitorMonarch-Linux.tar.gz), then
 
 ```
-./linux/monitor-monarch
+tar -xzf MonitorMonarch-Linux.tar.gz
+./MonitorMonarch/monitor-monarch
 ```
+
+![The XFCE panel and dock copied to every monitor](screenshots/linux-exact-copy.png)
+*Exact copy on XFCE: the real panel is on the left monitor, the other two are live copies*
 
 If something is missing it prints what to install. On Debian, Ubuntu and Mint that is:
 
@@ -86,6 +101,41 @@ sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 python3-xlib x11-xse
 It has the same wallpaper modes, taskbars, start menu, previews, snapping, dimming, monitor rearranging and command line as on Windows.
 `--settings` and `--start` open the settings window and the start menu.
 Hotkeys use **Super+Alt** instead of Ctrl+Alt, because Linux desktops already use Ctrl+Alt+arrows for workspaces.
+
+### Screenshots
+
+Taken on a simulated desktop with three monitors of different sizes. The black areas are outside the monitors.
+
+![Custom taskbars on two monitors](screenshots/linux-custom-taskbars.png)
+*Custom taskbars on the middle and right monitors*
+
+![Window preview, calendar, start menu and search](screenshots/linux-previews-start-menu.png)
+*Live window preview, calendar, start menu and search*
+
+![Settings window](screenshots/linux-settings.png)
+*Settings*
+
+<details>
+<summary>More: wallpaper modes, rearranging, snapping, dimming, other desktops</summary>
+
+![Wallpaper modes](screenshots/linux-wallpaper-modes.png)
+*A different image per monitor, one image across all of them, and the same image everywhere (tiled)*
+
+![Rearranging monitors](screenshots/linux-rearranging.png)
+*Rearranging monitors: while dragging, and after dropping*
+
+![Window snapped to the left half](screenshots/linux-snapping.png)
+*Snapped to the left half with Super+Alt+Numpad 4*
+
+![Window stretched across monitors, and dimming](screenshots/linux-span-dim.png)
+*A window stretched across all monitors, and inactive monitors dimmed*
+
+![MATE, Cinnamon and Openbox](screenshots/linux-mate-cinnamon-openbox.png)
+*MATE, Cinnamon and Openbox*
+
+</details>
+
+### Supported desktops
 
 | Desktop (X11) | Wallpaper | Taskbars | Tested |
 |---|---|---|---|
@@ -105,7 +155,7 @@ Tested on Debian 12 with three simulated monitors, not yet on real hardware or w
 - A rearranged monitor layout lasts until you sign out. Use your desktop's display settings to keep it.
 - Dimming needs a compositor, which most desktops have on by default.
 
-Settings are kept in `linux/MonitorMonarch.ini`, or in `~/.config/MonitorMonarch` if that folder is read-only.
+Settings are kept in `MonitorMonarch.ini` next to `monitor-monarch`, or in `~/.config/MonitorMonarch` if that folder is read-only.
 
 | File | Contents |
 |---|---|
