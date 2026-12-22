@@ -47,7 +47,10 @@ namespace MonitorMonarch
                 Application.SetUnhandledExceptionMode(UnhandledExceptionMode.CatchException);
                 Application.ThreadException += delegate(object o, ThreadExceptionEventArgs e) { Log.Write("Error: " + e.Exception); };
                 AppDomain.CurrentDomain.UnhandledException += delegate(object o, UnhandledExceptionEventArgs e) { Log.Write("Fatal: " + e.ExceptionObject); };
+                //## Log every start & normal close // A start with no close before it means something ended the program from outside
+                Log.Write("Started");
                 using (var app = new App(cmd == 1)) Application.Run(app);
+                Log.Write("Closed normally");
             }
         }
     }
@@ -84,7 +87,7 @@ namespace MonitorMonarch
                 }
                 else if (m.Msg == explorerMsg) app.RebuildBars();
                 else if (m.Msg == CommandMsg) app.Command(m.WParam.ToInt32());
-                else if (m.Msg == 0x16 && m.WParam != IntPtr.Zero) app.CloseBars(); // Windows is shutting down
+                else if (m.Msg == 0x16 && m.WParam != IntPtr.Zero) { Log.Write("Closed by Windows sign-out or shutdown"); app.CloseBars(); }
                 base.WndProc(ref m);
             }
         }
