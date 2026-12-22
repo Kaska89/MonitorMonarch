@@ -1,7 +1,7 @@
 # Monitor Monarch
 
 A small, portable multi-monitor tool for Windows 10 and above: a copy of your taskbar on every screen, flexible wallpapers and window hotkeys.
-One small exe, no installer, no background service, no network access.
+One small exe, no installer, no background service, no network access. There is also a [Linux version](#linux).
 
 ## Use
 
@@ -68,5 +68,57 @@ Run `build.cmd`. It uses the C# compiler included with Windows. No SDK or packag
 | `src/StartMenu.cs` | Start menu |
 | `src/SettingsForm.cs` | Settings window |
 | `src/Native.cs` | Windows API declarations |
+
+## Linux
+
+The `linux` folder is a separate version for X11 desktops, written in Python and GTK 3. Nothing to compile: copy the folder anywhere and run
+
+```
+./linux/monitor-monarch
+```
+
+If something is missing it prints what to install. On Debian, Ubuntu and Mint that is:
+
+```
+sudo apt install python3-gi python3-gi-cairo gir1.2-gtk-3.0 python3-xlib x11-xserver-utils
+```
+
+It has the same wallpaper modes, taskbars, start menu, previews, snapping, dimming, monitor rearranging and command line as on Windows.
+`--settings` and `--start` open the settings window and the start menu.
+Hotkeys use **Super+Alt** instead of Ctrl+Alt, because Linux desktops already use Ctrl+Alt+arrows for workspaces.
+
+| Desktop (X11) | Wallpaper | Taskbars | Tested |
+|---|---|---|---|
+| XFCE | Yes | Exact copy or custom | Yes |
+| MATE | Yes | Exact copy or custom | Yes |
+| Cinnamon | Yes | Custom only | Yes |
+| Openbox, i3 and similar | Yes | Custom, or a copy of your panel | Openbox |
+| KDE Plasma, GNOME on X11 | Yes | KDE: copy or custom. GNOME: custom only | No |
+| LXQt, LXDE, Deepin, Enlightenment | No | Copy or custom | No |
+
+Tested on Debian 12 with three simulated monitors, not yet on real hardware or with display scaling above 100%.
+
+- **Wayland is not supported.** It does not let programs place taskbars or move other windows. Choose an X11 (Xorg) session when signing in.
+- Clicking an exact copy clicks the real panel, so the mouse jumps there for a moment and menus open on that monitor. Ctrl+right-click opens Monitor Monarch's own menu.
+- Exact copies hide when the real panel hides itself.
+- Custom taskbars have no tray icons.
+- A rearranged monitor layout lasts until you sign out. Use your desktop's display settings to keep it.
+- Dimming needs a compositor, which most desktops have on by default.
+
+Settings are kept in `linux/MonitorMonarch.ini`, or in `~/.config/MonitorMonarch` if that folder is read-only.
+
+| File | Contents |
+|---|---|
+| `linux/monitor-monarch` | Launcher, checks what is installed |
+| `linux/monarch/app.py` | Startup, tray icon, hotkeys, commands |
+| `linux/monarch/core.py` | Monitors, settings file |
+| `linux/monarch/x11.py` | Talking to the X server |
+| `linux/monarch/wallpaper.py` | Image layout, slideshows, desktop support |
+| `linux/monarch/windows.py` | Window list, snapping, dimming |
+| `linux/monarch/bar.py` | Taskbars |
+| `linux/monarch/popups.py` | Previews, calendar |
+| `linux/monarch/startmenu.py` | Start menu |
+| `linux/monarch/layout.py` | Rearranging monitors |
+| `linux/monarch/settings_window.py` | Settings window |
 
 MIT license.

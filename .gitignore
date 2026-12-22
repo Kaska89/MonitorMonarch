@@ -3,3 +3,4 @@ MonitorMonarch.ini
 MonitorMonarch.ini.tmp
 MonitorMonarch.log
 wallpaper-cache/
+__pycache__/
