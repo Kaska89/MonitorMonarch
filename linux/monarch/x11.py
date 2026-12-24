@@ -52,7 +52,7 @@ class XServer:
             self.ev.damage_query_version()
         if self.has_composite:
             self.d.composite_query_version()
-        self.hot, self.near = {}, 0
+        self.hot, self.near, self.last_spot = {}, 0, None
 
     ## Feed X events into the GTK main loop
     def start(self):
@@ -245,7 +245,19 @@ class XServer:
         w = max(1, r.w - f[0] - f[1] + sh[0] + sh[1])
         h = max(1, r.h - f[2] - f[3] + sh[2] + sh[3])
         flags = X.NorthWestGravity | 1 << 8 | 1 << 9 | 1 << 10 | 1 << 11 | 2 << 12  # x, y, width & height are set // from a taskbar
-        self.ask(xid, "_NET_MOVERESIZE_WINDOW", [flags, r.x - sh[0], r.y - sh[2], w, h])
+        spot = self.last_spot = [flags, r.x - sh[0], r.y - sh[2], w, h]
+        self.ask(xid, "_NET_MOVERESIZE_WINDOW", spot)
+
+        ## XFCE can put a window on the wrong monitor when only its width changes // Look where it landed & ask once more unless it was moved again
+        def check():
+            try:
+                g = self.visible_rect(xid)
+                if self.last_spot is spot and (abs(g.x - r.x) > 8 or abs(g.y - r.y) > 8):
+                    self.ask(xid, "_NET_MOVERESIZE_WINDOW", spot)
+            except GONE:
+                pass
+            return False
+        GLib.timeout_add(150, check)
 
     def active(self):
         v = self.root_list("_NET_ACTIVE_WINDOW")

@@ -89,8 +89,8 @@ tar -xzf MonitorMonarch-Linux.tar.gz
 ./MonitorMonarch/monitor-monarch
 ```
 
-![The XFCE panel and dock copied to every monitor](screenshots/linux-exact-copy.png)
-*Exact copy on XFCE: the real panel is on the left monitor, the other two are live copies*
+![The XFCE panel copied to a second monitor](screenshots/linux-exact-copy.jpg)
+*Exact copy on XFCE*
 
 If something is missing it prints what to install. On Debian, Ubuntu and Mint that is:
 
@@ -104,36 +104,53 @@ Hotkeys use **Super+Alt** instead of Ctrl+Alt, because Linux desktops already us
 
 ### Screenshots
 
-Taken on a simulated desktop with three monitors of different sizes. The black areas are outside the monitors.
+Taken on simulated monitors. Click an image to see it at full size.
 
-![Custom taskbars on two monitors](screenshots/linux-custom-taskbars.png)
-*Custom taskbars on the middle and right monitors*
+![Custom taskbar with window titles](screenshots/linux-custom-taskbars.jpg)
+*Custom taskbar on the second monitor*
 
-![Window preview, calendar, start menu and search](screenshots/linux-previews-start-menu.png)
-*Live window preview, calendar, start menu and search*
+![Start menu, search, window previews and calendar](screenshots/linux-start-menu-previews.jpg)
+*Start menu, search, live window previews and calendar*
 
-![Settings window](screenshots/linux-settings.png)
-*Settings*
+![Wallpaper settings](screenshots/linux-settings-wallpaper.png)
+*Wallpaper settings, showing what is on each monitor*
+
+![Wallpaper modes](screenshots/linux-wallpaper-modes.jpg)
+*A different image on each monitor, one image across all of them, or the same image everywhere*
 
 <details>
-<summary>More: wallpaper modes, rearranging, snapping, dimming, other desktops</summary>
+<summary>More: settings, rearranging, snapping, stretching, dimming, other desktops</summary>
 
-![Wallpaper modes](screenshots/linux-wallpaper-modes.png)
-*A different image per monitor, one image across all of them, and the same image everywhere (tiled)*
+![Taskbar settings](screenshots/linux-settings-taskbars.png)
+*Taskbar settings*
 
-![Rearranging monitors](screenshots/linux-rearranging.png)
+![Hotkey settings](screenshots/linux-settings-hotkeys.png)
+*Hotkey settings*
+
+![Rearranging monitors](screenshots/linux-rearranging.jpg)
 *Rearranging monitors: while dragging, and after dropping*
 
-![Window snapped to the left half](screenshots/linux-snapping.png)
-*Snapped to the left half with Super+Alt+Numpad 4*
+![Windows snapped to a half and a quarter](screenshots/linux-snapping.jpg)
+*Snapped to the left half and the top right quarter*
 
-![Window stretched across monitors, and dimming](screenshots/linux-span-dim.png)
-*A window stretched across all monitors, and inactive monitors dimmed*
+![Window stretched across both monitors](screenshots/linux-stretch.jpg)
+*Stretched across both monitors*
 
-![MATE, Cinnamon and Openbox](screenshots/linux-mate-cinnamon-openbox.png)
-*MATE, Cinnamon and Openbox*
+![Inactive monitor dimmed](screenshots/linux-dimming.jpg)
+*Inactive monitor dimmed*
+
+![MATE](screenshots/linux-mate.jpg)
+*MATE*
+
+![Cinnamon](screenshots/linux-cinnamon.jpg)
+*Cinnamon*
+
+![Openbox](screenshots/linux-openbox.jpg)
+*Openbox*
 
 </details>
+
+Wallpaper photos are public domain (CC0): [credits](screenshots/CREDITS.md).
 
 ### Supported desktops
 
@@ -153,6 +170,7 @@ Tested on Debian 12 with three simulated monitors, not yet on real hardware or w
 - Exact copies hide when the real panel hides itself.
 - Custom taskbars have no tray icons.
 - A rearranged monitor layout lasts until you sign out. Use your desktop's display settings to keep it.
+- MATE and Cinnamon keep every window on one monitor, so stretching a window only fills the monitor it is on.
 - Dimming needs a compositor, which most desktops have on by default.
 
 Settings are kept in `MonitorMonarch.ini` next to `monitor-monarch`, or in `~/.config/MonitorMonarch` if that folder is read-only.
