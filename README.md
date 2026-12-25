@@ -71,7 +71,8 @@ Run `build.cmd`. It uses the C# compiler included with Windows. No SDK or packag
 | `src/Wallpaper.cs` | Image layout, slideshows, rendering |
 | `src/Windows.cs` | Window list, snapping, dimming |
 | `src/Bar.cs` | Taskbars |
-| `src/Popups.cs` | Previews, hidden icons, calendar |
+| `src/Popups.cs` | Previews, hidden icons |
+| `src/Calendar.cs` | Calendar |
 | `src/MainBar.cs`, `src/Modern.cs` | Reading the main taskbar on Windows 10 and 11 |
 | `src/Layout.cs` | Rearranging monitors |
 | `src/Tray.cs` | System tray mirroring |

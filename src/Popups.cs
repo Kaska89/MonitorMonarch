@@ -2,7 +2,7 @@
 //////////////////////////////////////////////////#
     //### Kaska Young
         //### 12/21/26
-        //##//##//## Window previews // Hidden icons // Calendar // Hover highlight ##//##//##
+        //##//##//## Window previews // Hidden icons // Hover highlight ##//##//##
 
 using System;
 using System.Collections.Generic;
@@ -157,25 +157,5 @@ namespace MonitorMonarch
             }
         }
         protected override void Dispose(bool d) { if (d) { tray.Changed -= Redraw; watch.Dispose(); tip.Dispose(); } base.Dispose(d); }
-    }
-
-    //## Month calendar above the clock // Closes when it loses focus
-    class CalendarPopup : Form
-    {
-        readonly MonthCalendar cal = new MonthCalendar { MaxSelectionCount = 1, Location = new Point(1, 1) };
-        public CalendarPopup(float s)
-        {
-            FormBorderStyle = FormBorderStyle.None; ShowInTaskbar = false; TopMost = true; StartPosition = FormStartPosition.Manual;
-            AutoScaleMode = AutoScaleMode.None; BackColor = Theme.Dim; cal.Font = Theme.Font(12 * s, FontStyle.Regular); Text = "Monitor Monarch calendar";
-            Controls.Add(cal);
-        }
-        public void ShowAt(Rectangle bar, bool below)
-        {
-            Location = bar.Location; Show(); // calendar only knows its size once it exists
-            ClientSize = new Size(cal.Width + 2, cal.Height + 2);
-            Location = new Point(bar.Right - Width, below ? bar.Bottom : bar.Top - Height);
-            Native.SetForegroundWindow(Handle);
-        }
-        protected override void OnDeactivate(EventArgs e) { base.OnDeactivate(e); if (IsHandleCreated && !Disposing) BeginInvoke((Action)Close); }
     }
 }
